@@ -16,6 +16,20 @@ if (typeof history !== "undefined" && "scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
 
+// Hapus hash di URL (mis. /#our-products) supaya reload tidak membuat browser
+// melompat ke tengah halaman saat scroll masih dikunci WelcomeGate.
+function clearHash() {
+  if (typeof window !== "undefined" && window.location.hash) {
+    history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+  }
+}
+
+clearHash();
+
 // Lompat ke paling atas tanpa animasi. scroll-behavior halaman ini "smooth",
 // jadi kalau tidak dimatikan sementara, perpindahannya jadi beranimasi dan
 // pengunjung sempat melihat halaman tengah tergulung ke atas.
@@ -36,6 +50,7 @@ export default function Home() {
 
   // Selalu mulai dari layar sambutan setiap kali halaman dibuka/di-refresh.
   useEffect(() => {
+    clearHash();
     jumpToTop();
 
     // Kembali ke halaman ini lewat tombol back/forward tidak menjalankan ulang
@@ -44,6 +59,7 @@ export default function Home() {
     const onPageShow = (event) => {
       if (!event.persisted) return;
       setEnterCount(0);
+      clearHash();
       jumpToTop();
     };
 
