@@ -57,7 +57,7 @@ function jarakUntuk(id) {
  * lain. Diukur ulang tiap klik juga menjaga hasilnya tetap benar setelah layar
  * diputar atau jendela diubah ukurannya.
  */
-function scrollToSection(id) {
+export function scrollToSection(id) {
   const target = document.getElementById(id)
   if (!target) return
 

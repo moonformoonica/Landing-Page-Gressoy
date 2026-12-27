@@ -1,4 +1,5 @@
 import { CONTACT } from "../data/contact.js";
+import { scrollToSection } from "./Navbar.jsx";
 import Reveal from "./Reveal.jsx";
 import VideoShowcase from "./VideoShowcase.jsx";
 import { WhatsappIcon } from "./icons.jsx";
@@ -78,6 +79,10 @@ export default function Hero() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#our-products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("our-products");
+                }}
                 className="rounded-full bg-cream-100 px-6 py-3 font-display text-base font-bold text-soya-800 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
               >
                 Lihat Menu &amp; Harga
